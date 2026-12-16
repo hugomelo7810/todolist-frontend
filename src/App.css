@@ -10,3 +10,8 @@ main {
     max-width: 600px;
     margin: 0 auto;
 }
+
+#listaDeTarefas{
+    display: flex;
+    flex-direction: row;
+}

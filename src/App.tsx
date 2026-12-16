@@ -6,7 +6,16 @@ function App() {
     const [tasks, setTasks] = useState<string[]>([]);
 
     function addTask() {
-        setTasks([...tasks, task]);
+        if (task.trim() === '') {
+            return;
+        } else {
+            setTasks([...tasks, task]);
+            setTask('');
+        }
+    }
+
+    function deleteTask(index: number) {
+
     }
 
   return (
@@ -24,7 +33,18 @@ function App() {
            </section>
 
           <section>
-              {/* Lista de tarefas */ }
+              {/*Listagem de tarefas */}
+              <h1>Minhas tarefas</h1>
+
+              <p>Total de tarefas: {tasks.length}</p>
+
+              <div id="listaDeTarefas">
+                  {tasks.map((task, index) => (
+                  <p key={index}>{task}</p>
+                  ))}
+                  <button>Exluir</button>
+              </div>
+              
           </section>
     </main>
   )
