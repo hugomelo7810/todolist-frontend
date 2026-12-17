@@ -11,7 +11,40 @@ main {
     margin: 0 auto;
 }
 
-#listaDeTarefas{
+.tarefa {
     display: flex;
     flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
 }
+
+.excluir {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+    .excluir :hover {
+        background-color: #FECACA;
+    }
+
+.concluir {
+    background-color: #DCFCE7;
+    color: #15803D;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+    .concluir:hover {
+        background-color: #BBF7D0;
+    }
