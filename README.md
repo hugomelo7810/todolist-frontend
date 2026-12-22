@@ -1,32 +1,101 @@
-# React + TypeScript + Vite
+# ToDoList
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A simple task management application built with **C#**, **React**, and **TypeScript**, designed to practice full-stack development and CRUD operations.
 
-Currently, two official plugins are available:
+## About the Project
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+ToDoList is a personal project developed to improve my programming skills and explore the integration between backend and frontend technologies.
 
-## React Compiler
+The application allows users to manage their daily tasks through a simple and intuitive interface.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the Oxlint configuration
+- Add new tasks
+- List all tasks
+- Delete tasks
+- Mark tasks as completed
+- Reopen completed tasks
+- Display the total number of tasks
+- Visual indication of completed tasks
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Technologies
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+### Backend
+- C#
+- .NET
+
+### Frontend
+- React
+- TypeScript
+- Vite
+- HTML5
+- CSS3
+
+## Project Structure
+
+```text
+ToDoList/
+├── ToDoList/               # C# backend
+├── todolist-frontend/      # React frontend
+│   ├── src/
+│   │   ├── App.tsx
+│   │   ├── App.css
+│   │   └── main.tsx
+│   ├── package.json
+│   └── vite.config.ts
+└── README.md
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Getting Started
+
+### Backend
+
+Open the backend project in Visual Studio and run the application.
+
+### Frontend
+
+Navigate to the frontend directory:
+
+```bash
+cd todolist-frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open the local URL provided by Vite in your browser.
+
+## Learning Goals
+
+- Practice C# and TypeScript
+- Understand React components and state management
+- Implement CRUD operations
+- Improve frontend development skills
+- Explore full-stack application architecture
+- Prepare the project for future API and database integration
+
+## Future Improvements
+
+- Integrate the frontend with a C# API
+- Implement database persistence
+- Improve task management and validation
+- Add additional features and UI improvements
+
+## Author
+
+**Hugo Melo Figueiredo**
+
+[GitHub Profile](https://github.com/hugomelo7810)
+
+---
+
+This project is continuously evolving as part of my learning journey in software development.
