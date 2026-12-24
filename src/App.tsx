@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { Plus, Trash2, Pencil, Check, X, CheckCheck } from "lucide-react";
 
 interface Task {
+  id: string;
   title: string;
   completed: boolean;
 }
@@ -25,7 +26,7 @@ function App() {
     return [];
   });
 
-  const [editingTaskIndex, setEditingTaskIndex] = useState<number | null>(null);
+  const [editingTaskID, setEditingTaskID] = useState<string | null>(null);
   const [editingTaskTitle, setEditingTaskTitle] = useState("");
   const [filter, setFilter] = useState<TaskFilter>("all");
 
@@ -41,6 +42,7 @@ function App() {
     setTasks([
       ...tasks,
       {
+        id: crypto.randomUUID(),
         title: task.trim(),
         completed: false,
       },
@@ -49,18 +51,18 @@ function App() {
     setTask("");
   }
 
-  function deleteTask(index: number) {
-    const newTasks = tasks.filter((_, taskIndex) => taskIndex !== index);
+  function deleteTask(id: string) {
+    const newTasks = tasks.filter((task) => task.id !== id);
     setTasks(newTasks);
 
-    if (editingTaskIndex === index) {
-      setEditingTaskIndex(null);
+    if (editingTaskID === id) {
+      setEditingTaskID(null);
     }
   }
 
-  function toggleTask(index: number) {
-    const newTasks = tasks.map((task, taskIndex) => {
-      if (taskIndex === index) {
+  function toggleTask(id: string) {
+    const newTasks = tasks.map((task) => {
+      if (task.id === id) {
         return { ...task, completed: !task.completed };
       }
 
@@ -70,9 +72,9 @@ function App() {
     setTasks(newTasks);
   }
 
-  function renameTask(index: number, newTitle: string) {
-    const newTasks = tasks.map((task, taskIndex) => {
-      if (taskIndex === index) {
+  function renameTask(id: string, newTitle: string) {
+    const newTasks = tasks.map((task) => {
+      if (task.id === id) {
         return { ...task, title: newTitle };
       }
 
@@ -82,31 +84,29 @@ function App() {
     setTasks(newTasks);
   }
 
-  function saveTask(index: number) {
+  function saveTask(id: string) {
     if (editingTaskTitle.trim() === "") {
       return;
     }
 
-    renameTask(index, editingTaskTitle.trim());
-    setEditingTaskIndex(null);
+    renameTask(id, editingTaskTitle.trim());
+    setEditingTaskID(null);
   }
 
   const completedTasks = tasks.filter((task) => task.completed).length;
   const pendingTasks = tasks.length - completedTasks;
 
-  const filteredTasks = tasks
-    .map((task, index) => ({ task, index }))
-    .filter(({ task }) => {
-      if (filter === "pending") {
-        return !task.completed;
-      }
+  const filteredTasks = tasks.filter((task) => {
+    if (filter === "pending") {
+      return !task.completed;
+    }
 
-      if (filter === "completed") {
-        return task.completed;
-      }
+    if (filter === "completed") {
+      return task.completed;
+    }
 
-      return true;
-    });
+    return true;
+  });
 
   const progress =
     tasks.length === 0 ? 0 : Math.round((completedTasks / tasks.length) * 100);
@@ -231,15 +231,15 @@ function App() {
               </p>
             </div>
           ) : (
-            filteredTasks.map(({ task, index }) => (
+            filteredTasks.map((task) => (
               <div
                 className={`task-item ${task.completed ? "completed" : ""}`}
-                key={index}
+                key={task.id}
               >
                 <button
                   type="button"
                   className={`check-button ${task.completed ? "checked" : ""}`}
-                  onClick={() => toggleTask(index)}
+                  onClick={() => toggleTask(task.id)}
                   aria-label={
                     task.completed ? "Reabrir tarefa" : "Concluir tarefa"
                   }
@@ -249,7 +249,7 @@ function App() {
                 </button>
 
                 <div className="task-content">
-                  {editingTaskIndex === index ? (
+                  {editingTaskID === task.id ? (
                     <input
                       className="edit-input"
                       value={editingTaskTitle}
@@ -264,12 +264,12 @@ function App() {
                 </div>
 
                 <div className="task-actions">
-                  {editingTaskIndex === index ? (
+                  {editingTaskID === task.id ? (
                     <>
                       <button
                         type="button"
                         className="action-button save-button"
-                        onClick={() => saveTask(index)}
+                        onClick={() => saveTask(task.id)}
                         aria-label="Salvar tarefa"
                         title="Salvar"
                       >
@@ -279,7 +279,7 @@ function App() {
                       <button
                         type="button"
                         className="action-button cancel-button"
-                        onClick={() => setEditingTaskIndex(null)}
+                        onClick={() => setEditingTaskID(null)}
                         aria-label="Cancelar edição"
                         title="Cancelar"
                       >
@@ -292,7 +292,7 @@ function App() {
                         type="button"
                         className="action-button edit-button"
                         onClick={() => {
-                          setEditingTaskIndex(index);
+                          setEditingTaskID(task.id);
                           setEditingTaskTitle(task.title);
                         }}
                         aria-label="Editar tarefa"
@@ -304,7 +304,7 @@ function App() {
                       <button
                         type="button"
                         className="action-button delete-button"
-                        onClick={() => deleteTask(index)}
+                        onClick={() => deleteTask(task.id)}
                         aria-label="Excluir tarefa"
                         title="Excluir"
                       >
